@@ -43,21 +43,21 @@ const gatheringPhotos = [
 const outfitPieces = [
   {
     id: 'tshirt',
-    src: './images/outfit/tshirt.png',
+    src: './images/outfit/tshirt.webp',
     label: 'Light T-Shirt',
     floatDelay: 0,
     floatDuration: 3.4
   },
   {
     id: 'pants',
-    src: './images/outfit/pants.png',
+    src: './images/outfit/pants.webp',
     label: 'Comfortable Sweatpants',
     floatDelay: 0.6,
     floatDuration: 3.9
   },
   {
     id: 'slippers',
-    src: './images/outfit/slippers.png',
+    src: './images/outfit/slippers.webp',
     label: 'Slippers',
     floatDelay: 1.1,
     floatDuration: 3.1
@@ -281,7 +281,6 @@ export default function EventSection({ highlightVerbs = true, isLiteMode = false
                       src={item.src}
                       alt={item.label}
                       draggable={false}
-                      decoding="async"
                       className={`max-h-full w-auto object-contain ${
                         isLiteMode
                           ? ''
