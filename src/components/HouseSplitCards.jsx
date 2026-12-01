@@ -114,7 +114,7 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-5">
+    <div className="max-w-3xl mx-auto space-y-6">
       {/* The Rooms Sentence (Appears above the square once divided) */}
       <AnimatePresence>
         {isDivided && (
@@ -123,13 +123,13 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-indigo-500/30 backdrop-blur-md flex items-center justify-between gap-4"
+            className="p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-indigo-500/30 flex items-center justify-between gap-4"
           >
             <div>
               <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider block mb-1">
                 {roomsBanner.title}
               </span>
-              <p className="text-slate-100 text-sm sm:text-base font-medium leading-relaxed">
+              <p className="text-slate-100 text-xl sm:text-2xl font-medium leading-relaxed">
                 {renderTokens(roomsBanner.highlightTokens, roomsBanner.text, highlightVerbs)}
               </p>
             </div>
@@ -150,7 +150,7 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
         onClick={() => {
           if (!isDivided) setIsDivided(true);
         }}
-        className={`relative w-full aspect-square max-w-[500px] mx-auto rounded-3xl bg-slate-900/85 border-2 backdrop-blur-md overflow-hidden shadow-2xl transition-colors duration-300 ${
+        className={`relative w-full aspect-square max-w-[580px] mx-auto rounded-3xl bg-slate-900/95 border-2 overflow-hidden shadow-xl transition-colors duration-300 ${
           !isDivided
             ? 'cursor-pointer border-indigo-500/40 hover:border-indigo-400/80'
             : 'border-slate-700/80'
@@ -180,7 +180,7 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
               </div>
             </div>
 
-            <p className="text-slate-100 text-xl sm:text-2xl leading-relaxed font-medium text-center px-2">
+            <p className="text-slate-100 text-2xl sm:text-4xl leading-snug font-medium text-center px-2">
               {renderTokens(homeIntro.highlightTokens, homeIntro.text, highlightVerbs)}
             </p>
 
@@ -252,8 +252,8 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
                   : 'hover:bg-slate-800/60 text-slate-200'
               }`}
             >
-              <Utensils className={`w-6 h-6 mb-2 ${selectedRoomId === 'kitchen' ? 'text-amber-400' : 'text-slate-400'}`} />
-              <span className="text-sm sm:text-base font-bold font-['Outfit']">Kitchen</span>
+              <Utensils className={`w-7 h-7 mb-2 ${selectedRoomId === 'kitchen' ? 'text-amber-400' : 'text-slate-400'}`} />
+              <span className="text-lg sm:text-2xl font-bold font-['Outfit']">Kitchen</span>
               <span className="text-[10px] font-mono text-slate-400 mt-1">Click to read</span>
             </motion.button>
 
@@ -270,8 +270,8 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
                   : 'hover:bg-slate-800/60 text-slate-200'
               }`}
             >
-              <Bed className={`w-6 h-6 mb-2 ${selectedRoomId === 'bedroom' ? 'text-emerald-400' : 'text-slate-400'}`} />
-              <span className="text-sm sm:text-base font-bold font-['Outfit']">My Bedroom</span>
+              <Bed className={`w-7 h-7 mb-2 ${selectedRoomId === 'bedroom' ? 'text-emerald-400' : 'text-slate-400'}`} />
+              <span className="text-lg sm:text-2xl font-bold font-['Outfit']">My Bedroom</span>
               <span className="text-[10px] font-mono text-slate-400 mt-1">Click to read</span>
             </motion.button>
 
@@ -288,8 +288,8 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
                   : 'hover:bg-slate-800/60 text-slate-200'
               }`}
             >
-              <Armchair className={`w-7 h-7 mb-2 ${selectedRoomId === 'living' ? 'text-indigo-400' : 'text-slate-400'}`} />
-              <span className="text-base sm:text-lg font-bold font-['Outfit']">Living Room</span>
+              <Armchair className={`w-8 h-8 mb-2 ${selectedRoomId === 'living' ? 'text-indigo-400' : 'text-slate-400'}`} />
+              <span className="text-xl sm:text-2xl font-bold font-['Outfit']">Living Room</span>
               <span className="text-[10px] font-mono text-slate-400 mt-1">Click to read</span>
             </motion.button>
 
@@ -306,8 +306,8 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
                   : 'hover:bg-slate-800/60 text-slate-200'
               }`}
             >
-              <Bath className={`w-5 h-5 mb-1.5 ${selectedRoomId === 'other' ? 'text-blue-400' : 'text-slate-400'}`} />
-              <span className="text-xs sm:text-sm font-bold font-['Outfit']">2 Bathrooms</span>
+              <Bath className={`w-6 h-6 mb-1.5 ${selectedRoomId === 'other' ? 'text-blue-400' : 'text-slate-400'}`} />
+              <span className="text-base sm:text-xl font-bold font-['Outfit']">2 Bathrooms</span>
               <span className="text-[10px] font-mono text-slate-400 mt-0.5">Click to read</span>
             </motion.button>
           </div>
@@ -326,12 +326,12 @@ export default function HouseSplitCards({ highlightVerbs = true }) {
             className="p-6 rounded-2xl bg-slate-900/90 border border-slate-700/80 shadow-xl"
           >
             <div className="flex items-center gap-3 mb-3">
-              <selectedRoom.icon className="w-5 h-5 text-indigo-400" />
-              <h4 className="text-lg font-bold text-white font-['Outfit']">
+              <selectedRoom.icon className="w-6 h-6 text-indigo-400" />
+              <h4 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
                 {selectedRoom.name}
               </h4>
             </div>
-            <p className="text-slate-100 text-base sm:text-lg leading-relaxed">
+            <p className="text-slate-100 text-xl sm:text-3xl leading-snug">
               {renderTokens(selectedRoom.highlightTokens, selectedRoom.text, highlightVerbs)}
             </p>
           </motion.div>

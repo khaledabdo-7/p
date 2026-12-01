@@ -188,7 +188,7 @@ export default function GrammarChallenge({ sectionId, themeColor = 'indigo' }) {
       {/* Collapsible Trigger Bar */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-slate-900/75 border ${accentBorder} backdrop-blur-md transition-all group`}
+        className={`w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-slate-900/95 border ${accentBorder} transition-all group`}
       >
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
@@ -269,12 +269,12 @@ export default function GrammarChallenge({ sectionId, themeColor = 'indigo' }) {
                         </div>
 
                         {/* Original Sentence */}
-                        <div className="text-xs text-slate-400 mb-3 pb-2.5 border-b border-slate-800/80">
+                        <div className="text-sm text-slate-400 mb-3 pb-2.5 border-b border-slate-800/80">
                           <span className="text-slate-500 font-mono">Original:</span> "{q.original}"
                         </div>
 
                         {/* Challenge Prompt with Blank(s) */}
-                        <p className="text-sm sm:text-base font-medium text-white leading-relaxed mb-4">
+                        <p className="text-base sm:text-xl font-medium text-white leading-relaxed mb-4">
                           {q.promptBefore}{' '}
                           <span
                             className={`inline-block px-2 py-0.5 mx-0.5 rounded font-mono text-xs sm:text-sm font-bold border ${
@@ -318,7 +318,7 @@ export default function GrammarChallenge({ sectionId, themeColor = 'indigo' }) {
                                 disabled={isSolved}
                                 animate={isThisWrong ? { x: [0, -5, 5, -4, 4, 0] } : {}}
                                 transition={{ duration: 0.3 }}
-                                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-all flex items-center gap-1.5 ${
+                                className={`px-3.5 py-2 rounded-xl text-sm font-mono font-semibold border transition-all flex items-center gap-1.5 ${
                                   isThisCorrectSolved
                                     ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
                                     : isThisWrong

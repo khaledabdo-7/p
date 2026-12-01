@@ -9,12 +9,16 @@ export default function HeroSection({
 }) {
   return (
     <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Background radial gradients */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/15 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-amber-500/10 blur-[100px] rounded-full pointer-events-none" />
+      {/* Lightweight radial ambient gradient (zero GPU blur filter) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 40% at 50% 25%, rgba(79, 70, 229, 0.14), transparent 70%)'
+        }}
+      />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
         
         {/* Presenter Pill Badge */}
         <motion.div
@@ -34,7 +38,7 @@ export default function HeroSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight font-['Outfit']"
+          className="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white mb-6 leading-tight font-['Outfit']"
         >
           {data.title}
         </motion.h1>
@@ -44,7 +48,7 @@ export default function HeroSection({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg sm:text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto font-medium mb-10 leading-relaxed"
+          className="text-2xl sm:text-3xl md:text-4xl text-slate-300 max-w-4xl mx-auto font-medium mb-10 leading-relaxed"
         >
           "{data.subtitle}"
         </motion.p>
@@ -73,7 +77,7 @@ export default function HeroSection({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto text-left"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto text-left"
         >
           <a
             href="#house"

@@ -43,7 +43,7 @@ Open `http://localhost:5173` (or the port Vite outputs) in your browser.
 ### Section 3: A Regular Event (`My Event` in Navbar)
 - **Card 1 — The Event:** `I usually attend our weekly family gathering. Everyone meets, eats together, and talks.`
 - **Card 2 — Time & Place:** `It happens every Friday at 3:00 PM. We meet at our family house.`
-- **Card 3 — What I Wear:** `I wear comfortable home clothes. I wear a soft t-shirt, comfortable sweatpants, and slippers.`
+- **Card 3 — What I Wear:** `I wear comfortable clothes at home. I wear a light t-shirt, comfortable sweatpants, and slippers.`
 
 ---
 

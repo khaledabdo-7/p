@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import PresentationSection from './components/PresentationSection';
@@ -10,12 +11,23 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('house');
   const [highlightVerbs, setHighlightVerbs] = useState(true);
   const [isProjectorMode, setIsProjectorMode] = useState(false);
+  const [isLiteMode, setIsLiteMode] = useState(() => {
+    if (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) {
+      return true;
+    }
+    return false;
+  });
   const [activeSlideSection, setActiveSlideSection] = useState(null);
 
   // Toggle high-contrast projector mode class on root element
   useEffect(() => {
     document.documentElement.classList.toggle('projector-mode', isProjectorMode);
   }, [isProjectorMode]);
+
+  // Toggle ultra-fast lite mode class on root element
+  useEffect(() => {
+    document.documentElement.classList.toggle('lite-mode', isLiteMode);
+  }, [isLiteMode]);
 
   // Active section tracking using IntersectionObserver
   useEffect(() => {
@@ -48,6 +60,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion={isLiteMode ? 'always' : 'user'}>
     <div className="min-h-screen bg-[#090d1a] text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
       {/* Sticky Glass Navbar */}
       <Navbar 
@@ -56,6 +69,8 @@ export default function App() {
         setHighlightVerbs={setHighlightVerbs}
         isProjectorMode={isProjectorMode}
         setIsProjectorMode={setIsProjectorMode}
+        isLiteMode={isLiteMode}
+        setIsLiteMode={setIsLiteMode}
         onOpenCurrentSlides={handleOpenCurrentSlides}
       />
 
@@ -74,6 +89,7 @@ export default function App() {
             key={section.id}
             section={section}
             highlightVerbs={highlightVerbs}
+            isLiteMode={isLiteMode}
             onOpenSlides={(sec) => setActiveSlideSection(sec)}
           />
         ))}
@@ -92,5 +108,6 @@ export default function App() {
         onStartSlides={() => setActiveSlideSection(presentationData.sections[0])} 
       />
     </div>
+    </MotionConfig>
   );
 }

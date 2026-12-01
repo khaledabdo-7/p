@@ -200,17 +200,17 @@ export const presentationData = {
           id: "event-3",
           cardNumber: 3,
           title: "What I Wear",
-          text: "I wear comfortable home clothes. I wear a soft t-shirt, comfortable sweatpants, and slippers.",
+          text: "I wear comfortable clothes at home. I wear a light t-shirt, comfortable sweatpants, and slippers.",
           icon: "Shirt",
           verbs: ["wear"],
           highlightTokens: [
             { text: "I ", isVerb: false },
             { text: "wear", isVerb: true, note: "Base form with pronoun 'I'" },
-            { text: " comfortable home clothes. I ", isVerb: false },
+            { text: " comfortable clothes at home. I ", isVerb: false },
             { text: "wear", isVerb: true, note: "Base form with pronoun 'I'" },
-            { text: " a soft t-shirt, comfortable sweatpants, and slippers.", isVerb: false }
+            { text: " a light t-shirt, comfortable sweatpants, and slippers.", isVerb: false }
           ],
-          keywords: ["comfortable home clothes", "soft t-shirt", "sweatpants", "slippers"]
+          keywords: ["comfortable clothes at home", "light t-shirt", "sweatpants", "slippers"]
         }
       ]
     }

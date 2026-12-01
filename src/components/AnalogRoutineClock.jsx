@@ -306,11 +306,7 @@ export default function AnalogRoutineClock({ highlightVerbs = true }) {
   const clockNumbers = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
   return (
-    <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-slate-900/85 border border-slate-800 backdrop-blur-xl relative overflow-hidden shadow-2xl">
-      
-      {/* Background ambient lighting */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/10 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/10 blur-[100px] pointer-events-none" />
+    <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-slate-900/95 border border-slate-800 relative overflow-hidden shadow-xl">
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-5 border-b border-slate-800/80">
@@ -444,22 +440,13 @@ export default function AnalogRoutineClock({ highlightVerbs = true }) {
               </span>
             </div>
 
-            {/* Hands Layer via SVG */}
+            {/* Hands Layer via SVG (no expensive feDropShadow filter for 60fps drag on weak GPUs) */}
             <svg 
               className="absolute inset-0 w-full h-full pointer-events-none" 
               viewBox="0 0 300 300"
             >
-              <defs>
-                <filter id="handShadow" x="-30%" y="-30%" width="160%" height="160%">
-                  <feDropShadow dx="2" dy="4" stdDeviation="4" floodColor="#000000" floodOpacity="0.7" />
-                </filter>
-              </defs>
-
               {/* Hour Hand (Thicker, Gold/Amber Accent, Points to Hour) */}
-              <g 
-                transform={`rotate(${hourAngle} 150 150)`}
-                filter="url(#handShadow)"
-              >
+              <g transform={`rotate(${hourAngle} 150 150)`}>
                 {/* Hand line */}
                 <line
                   x1="150"
@@ -485,10 +472,7 @@ export default function AnalogRoutineClock({ highlightVerbs = true }) {
               </g>
 
               {/* Minute Hand (Longer, Sleek Silver/White, Points to Minutes) */}
-              <g 
-                transform={`rotate(${minuteAngle} 150 150)`}
-                filter="url(#handShadow)"
-              >
+              <g transform={`rotate(${minuteAngle} 150 150)`}>
                 {/* Counterbalance tail */}
                 <line
                   x1="150"
@@ -508,9 +492,10 @@ export default function AnalogRoutineClock({ highlightVerbs = true }) {
                   stroke="#f1f5f9"
                   strokeWidth="4"
                   strokeLinecap="round"
+                  className="clock-minute-hand"
                 />
                 {/* Pointer tip */}
-                <polygon points="147,45 153,45 150,30" fill="#f1f5f9" />
+                <polygon points="147,45 153,45 150,30" fill="#f1f5f9" className="clock-minute-tip" />
               </g>
 
               {/* Center Pivot Metallic Pin */}
@@ -569,7 +554,7 @@ export default function AnalogRoutineClock({ highlightVerbs = true }) {
                       <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${colorStyles.badge} font-mono mb-1`}>
                         {activeCard.tag}
                       </span>
-                      <h4 className="text-lg sm:text-xl font-bold text-white font-['Outfit']">
+                      <h4 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit']">
                         {activeCard.title}
                       </h4>
                     </div>
@@ -587,7 +572,7 @@ export default function AnalogRoutineClock({ highlightVerbs = true }) {
 
                 {/* Sentence with Present Simple Highlights */}
                 <div className="py-3">
-                  <p className="text-slate-100 text-base sm:text-lg leading-relaxed font-normal">
+                  <p className="text-slate-100 text-xl sm:text-3xl leading-snug font-normal">
                     {highlightVerbs ? (
                       activeCard.highlightTokens.map((token, i) => (
                         token.isVerb ? (

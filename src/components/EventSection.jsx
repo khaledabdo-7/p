@@ -44,7 +44,7 @@ const outfitPieces = [
   {
     id: 'tshirt',
     src: './images/outfit/tshirt.png',
-    label: 'Soft T-Shirt',
+    label: 'Light T-Shirt',
     floatDelay: 0,
     floatDuration: 3.4
   },
@@ -64,7 +64,7 @@ const outfitPieces = [
   }
 ];
 
-export default function EventSection({ highlightVerbs = true }) {
+export default function EventSection({ highlightVerbs = true, isLiteMode = false }) {
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
   const [hoveredOutfit, setHoveredOutfit] = useState(null);
   const [isAssembled, setIsAssembled] = useState(false);
@@ -79,9 +79,7 @@ export default function EventSection({ highlightVerbs = true }) {
   return (
     <div className="space-y-10">
       {/* PART 1: THE EVENT + TIME & PLACE + POLAROID PHOTO STACK */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-amber-500/25 backdrop-blur-xl relative overflow-hidden shadow-2xl">
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-amber-500/10 blur-[110px] rounded-full pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-indigo-500/10 blur-[110px] rounded-full pointer-events-none" />
+      <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/95 border border-amber-500/25 relative overflow-hidden shadow-xl">
 
         {/* Two Cards: The Event & Time/Place */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10 relative z-10">
@@ -93,7 +91,7 @@ export default function EventSection({ highlightVerbs = true }) {
               </div>
               <h3 className="text-lg font-bold text-white font-['Outfit']">The Event</h3>
             </div>
-            <p className="text-slate-200 text-base leading-relaxed">
+            <p className="text-slate-200 text-xl sm:text-2xl leading-snug">
               {highlightVerbs ? (
                 <>
                   I usually{' '}
@@ -128,7 +126,7 @@ export default function EventSection({ highlightVerbs = true }) {
               </div>
               <h3 className="text-lg font-bold text-white font-['Outfit']">Time & Place</h3>
             </div>
-            <p className="text-slate-200 text-base leading-relaxed">
+            <p className="text-slate-200 text-xl sm:text-2xl leading-snug">
               {highlightVerbs ? (
                 <>
                   It{' '}
@@ -174,6 +172,7 @@ export default function EventSection({ highlightVerbs = true }) {
                     src={photo.src}
                     alt={photo.caption}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -190,8 +189,7 @@ export default function EventSection({ highlightVerbs = true }) {
       </div>
 
       {/* PART 2: 3 DRAGGABLE FLOATING OUTFIT PIECES (LEFT / CENTER / RIGHT) + WHAT I WEAR */}
-      <div className="p-6 sm:p-10 rounded-3xl bg-slate-900/80 border border-slate-800 backdrop-blur-xl relative overflow-hidden shadow-2xl">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="p-6 sm:p-10 rounded-3xl bg-slate-900/95 border border-slate-800 relative overflow-hidden shadow-xl">
 
         {/* Stage Controls Header */}
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -219,7 +217,7 @@ export default function EventSection({ highlightVerbs = true }) {
         {/* Interactive Drag Stage */}
         <div
           ref={stageRef}
-          className="relative h-[420px] sm:h-[460px] w-full max-w-4xl mx-auto rounded-2xl bg-slate-950/40 border border-dashed border-slate-800/80 flex items-center justify-center mb-6 z-10 overflow-hidden"
+          className="relative h-[440px] sm:h-[490px] w-full max-w-5xl mx-auto rounded-2xl bg-slate-950/40 border border-dashed border-slate-800/80 flex items-center justify-center mb-6 z-10 overflow-hidden"
         >
           {outfitPieces.map((item) => {
             const isHovered = hoveredOutfit === item.id;
@@ -263,15 +261,19 @@ export default function EventSection({ highlightVerbs = true }) {
                 className="absolute cursor-grab active:cursor-grabbing select-none flex flex-col items-center"
                 style={{ zIndex: item.id === 'tshirt' ? 30 : item.id === 'pants' ? 20 : 25 }}
               >
-                {/* Continuous gentle floating bob */}
+                {/* Continuous gentle floating bob (disabled in Fast/Lite mode) */}
                 <motion.div
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{
-                    duration: item.floatDuration,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: item.floatDelay
-                  }}
+                  animate={isLiteMode ? { y: 0 } : { y: [0, -8, 0] }}
+                  transition={
+                    isLiteMode
+                      ? { duration: 0 }
+                      : {
+                          duration: item.floatDuration,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                          delay: item.floatDelay
+                        }
+                  }
                   className="flex flex-col items-center pointer-events-none"
                 >
                   <div className={`${imgHeight} flex items-center justify-center`}>
@@ -279,10 +281,13 @@ export default function EventSection({ highlightVerbs = true }) {
                       src={item.src}
                       alt={item.label}
                       draggable={false}
-                      className={`max-h-full w-auto object-contain transition-all duration-300 ${
-                        isHovered
-                          ? 'drop-shadow-[0_18px_28px_rgba(245,158,11,0.4)]'
-                          : 'drop-shadow-[0_14px_20px_rgba(0,0,0,0.75)]'
+                      decoding="async"
+                      className={`max-h-full w-auto object-contain ${
+                        isLiteMode
+                          ? ''
+                          : isHovered
+                            ? 'drop-shadow-[0_14px_20px_rgba(245,158,11,0.35)]'
+                            : 'drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]'
                       }`}
                     />
                   </div>
@@ -302,27 +307,27 @@ export default function EventSection({ highlightVerbs = true }) {
         </div>
 
         {/* BOTTOM: What I Wear Sentence Centered */}
-        <div className="relative z-10 max-w-2xl mx-auto text-center pt-4 space-y-4">
+        <div className="relative z-10 max-w-3xl mx-auto text-center pt-4 space-y-4">
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-950/70 border border-amber-700/40 text-amber-300 text-xs font-mono font-semibold">
             <Shirt className="w-4 h-4" />
             <span>What I Wear</span>
           </div>
 
-          <p className="text-slate-100 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium">
+          <p className="text-slate-100 text-2xl sm:text-3xl md:text-4xl leading-snug font-medium">
             {highlightVerbs ? (
               <>
                 I{' '}
                 <span className="font-bold text-amber-300 underline decoration-amber-400/70 underline-offset-4 bg-amber-400/10 px-1 py-0.5 rounded">
                   wear
                 </span>{' '}
-                comfortable home clothes. I{' '}
+                comfortable clothes at home. I{' '}
                 <span className="font-bold text-amber-300 underline decoration-amber-400/70 underline-offset-4 bg-amber-400/10 px-1 py-0.5 rounded">
                   wear
                 </span>{' '}
-                a soft t-shirt, comfortable sweatpants, and slippers.
+                a light t-shirt, comfortable sweatpants, and slippers.
               </>
             ) : (
-              'I wear comfortable home clothes. I wear a soft t-shirt, comfortable sweatpants, and slippers.'
+              'I wear comfortable clothes at home. I wear a light t-shirt, comfortable sweatpants, and slippers.'
             )}
           </p>
         </div>

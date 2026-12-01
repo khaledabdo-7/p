@@ -76,7 +76,7 @@ export default function PresenterModal({
         />
       </div>
 
-      <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
+      <div className="relative w-full max-w-5xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
         
         {/* Modal Top Bar: Topic Switcher Tabs + Controls */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-3.5 border-b border-slate-800 bg-slate-950/60 gap-3">
@@ -163,13 +163,13 @@ export default function PresenterModal({
               </div>
 
               {/* Slide Card Heading */}
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-['Outfit']">
+              <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight font-['Outfit']">
                 {currentCard.title}
               </h2>
 
               {/* Big Slide Text */}
-              <div className="max-w-2xl mx-auto py-4">
-                <p className="text-xl sm:text-2xl md:text-3xl text-slate-100 font-medium leading-relaxed">
+              <div className="max-w-4xl mx-auto py-4">
+                <p className="text-2xl sm:text-4xl md:text-5xl text-slate-100 font-medium leading-snug">
                   {highlightVerbs ? (
                     currentCard.highlightTokens.map((token, i) => (
                       token.isVerb ? (

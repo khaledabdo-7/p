@@ -8,7 +8,8 @@ import {
   Menu, 
   X,
   Sun,
-  Moon
+  Moon,
+  Zap
 } from 'lucide-react';
 
 export default function Navbar({ 
@@ -17,6 +18,8 @@ export default function Navbar({
   setHighlightVerbs, 
   isProjectorMode,
   setIsProjectorMode,
+  isLiteMode,
+  setIsLiteMode,
   onOpenCurrentSlides
 }) {
   const [scrolled, setScrolled] = useState(false);
@@ -60,7 +63,7 @@ export default function Navbar({
         style={{ width: `${scrollProgress}%` }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Logo / Presenter Brand */}
         <button 
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -103,7 +106,21 @@ export default function Navbar({
         </nav>
 
         {/* Action Controls */}
-        <div className="hidden sm:flex items-center gap-2.5">
+        <div className="hidden sm:flex items-center gap-2">
+          {/* Fast / Lite Mode Toggle for weak PCs */}
+          <button
+            onClick={() => setIsLiteMode(!isLiteMode)}
+            title="Enable Fast Mode (disables heavy animations & shadows for weak PCs)"
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+              isLiteMode
+                ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300 shadow-sm'
+                : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:text-white'
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5 text-emerald-400" />
+            <span>{isLiteMode ? 'Fast: ON' : 'Fast'}</span>
+          </button>
+
           {/* Projector Light / Dark Mode Toggle */}
           <button
             onClick={() => setIsProjectorMode(!isProjectorMode)}
@@ -182,7 +199,7 @@ export default function Navbar({
             })}
           </div>
 
-          <div className="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+          <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
             <button
               onClick={() => setHighlightVerbs(!highlightVerbs)}
               className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium border ${
@@ -190,7 +207,19 @@ export default function Navbar({
               }`}
             >
               <Sparkles className="w-4 h-4" />
-              <span>{highlightVerbs ? 'Verbs Highlighted' : 'Highlight Verbs'}</span>
+              <span>{highlightVerbs ? 'Verbs' : 'Verbs Off'}</span>
+            </button>
+
+            <button
+              onClick={() => setIsLiteMode(!isLiteMode)}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border ${
+                isLiteMode
+                  ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
+                  : 'border-slate-700 text-slate-300'
+              }`}
+            >
+              <Zap className="w-4 h-4 text-emerald-400" />
+              <span>{isLiteMode ? 'Fast: ON' : 'Fast'}</span>
             </button>
 
             <button
