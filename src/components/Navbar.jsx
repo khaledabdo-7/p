@@ -20,7 +20,8 @@ export default function Navbar({
   setIsProjectorMode,
   isLiteMode,
   setIsLiteMode,
-  onOpenCurrentSlides
+  onOpenCurrentSlides,
+  onOpenLevel4
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -157,6 +158,16 @@ export default function Navbar({
             <Tv2 className="w-3.5 h-3.5" />
             <span>Present Section Slides</span>
           </button>
+
+          {onOpenLevel4 && (
+            <button
+              onClick={onOpenLevel4}
+              title="Open Level 4 Snow Presentation Page"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/80 hover:bg-slate-800 border border-indigo-500/40 text-indigo-300 hover:text-white transition-all cursor-pointer"
+            >
+              <span>Level 4 →</span>
+            </button>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -233,6 +244,18 @@ export default function Navbar({
               {isProjectorMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
               <span>{isProjectorMode ? 'Dark' : 'Projector'}</span>
             </button>
+
+            {onOpenLevel4 && (
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenLevel4();
+                }}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-500/40 text-indigo-300 hover:text-white"
+              >
+                <span>Level 4 →</span>
+              </button>
+            )}
           </div>
         </div>
       )}

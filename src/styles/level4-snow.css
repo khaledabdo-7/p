@@ -1,0 +1,42 @@
+/* Completely isolated Winter Snow Theme for Level 4 Presentation Page */
+html.level4-snow-theme,
+html.level4-snow-theme body {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  color-scheme: light;
+}
+
+html.level4-snow-theme::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.level4-snow-theme::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 2px solid #f1f5f9;
+}
+
+html.level4-snow-theme::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.snow-card-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18px 45px -18px rgba(15, 23, 42, 0.14);
+}
+
+/* Mobile / Weak CPU Fast Mode — keeps identical snow look without GPU blur or shadows */
+html.level4-lite-mode *,
+html.level4-lite-mode *::before,
+html.level4-lite-mode *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html.level4-lite-mode .snow-card-glass {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
