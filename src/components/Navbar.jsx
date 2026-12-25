@@ -21,7 +21,8 @@ export default function Navbar({
   isLiteMode,
   setIsLiteMode,
   onOpenCurrentSlides,
-  onOpenLevel4
+  onOpenLevel4,
+  onOpenSpain
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -168,6 +169,16 @@ export default function Navbar({
               <span>Level 4 →</span>
             </button>
           )}
+
+          {onOpenSpain && (
+            <button
+              onClick={onOpenSpain}
+              title="Open Spain & Alhambra 2D Story Page"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 hover:text-white transition-all cursor-pointer"
+            >
+              <span>Spain →</span>
+            </button>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -254,6 +265,18 @@ export default function Navbar({
                 className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-500/40 text-indigo-300 hover:text-white"
               >
                 <span>Level 4 →</span>
+              </button>
+            )}
+
+            {onOpenSpain && (
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenSpain();
+                }}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-amber-400/40 text-amber-200 hover:text-white"
+              >
+                <span>Spain →</span>
               </button>
             )}
           </div>

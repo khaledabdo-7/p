@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap');
+
+/* Fully isolated theme for Page 3 (#/spain) */
+html.spain-story-theme,
+html.spain-story-theme body {
+  background-color: #93c4f3;
+  color: #0f1c2e;
+  overflow-x: hidden;
+}
+
+html.spain-story-theme.spain-sky-indigo,
+html.spain-story-theme.spain-sky-indigo body {
+  background-color: #46618f;
+  color: #f4f7fc;
+}
+
+html.spain-story-theme.spain-sky-cream,
+html.spain-story-theme.spain-sky-cream body {
+  background-color: #f4ede1;
+  color: #111f32;
+}
+
+.spain-editorial-font {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.02em;
+}
+
+/* Grounded 2D character (no floating motion) */
+.spain-char-idle {
+  transform-origin: bottom center;
+}
+
+/* Blinking typewriter caret */
+@keyframes spain-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.spain-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: currentColor;
+  margin-left: 2px;
+  vertical-align: -0.14em;
+  border-radius: 1px;
+  animation: spain-caret-blink 0.9s steps(1) infinite;
+}
+
+/* Dynamic auto-sizing speech bubble */
+.spain-speech-bubble {
+  width: fit-content;
+  max-width: min(260px, 42vw);
+  min-width: 28px;
+  background: #fffdf8;
+  color: #142235;
+  border: 2px solid #2b2420;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px -6px rgba(15, 28, 46, 0.22);
+  transition: width 0.14s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.spain-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: #fffdf8;
+  border-right: 2px solid #2b2420;
+  border-bottom: 2px solid #2b2420;
+}
+
+/* Hotspot subtle pulse ring */
+@keyframes spain-hotspot-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.spain-hotspot-dot::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 253, 248, 0.9);
+  animation: spain-hotspot-ring 2.4s ease-out infinite;
+}

@@ -11,6 +11,7 @@ export default function SnowHeader({
   setIsLiteMode,
   onOpenSlides,
   onSwitchToLevel1,
+  onSwitchToSpain,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -69,6 +70,16 @@ export default function SnowHeader({
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Level 1</span>
           </button>
+
+          {onSwitchToSpain && (
+            <button
+              onClick={onSwitchToSpain}
+              className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 whitespace-nowrap transition-colors cursor-pointer"
+              title="Open Spain & Alhambra 2D Story Page"
+            >
+              <span>Spain →</span>
+            </button>
+          )}
 
           <button
             onClick={() => setIsLiteMode(!isLiteMode)}
@@ -185,6 +196,14 @@ export default function SnowHeader({
             >
               ← Level 1
             </button>
+            {onSwitchToSpain && (
+              <button
+                onClick={onSwitchToSpain}
+                className="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 border border-amber-300 text-amber-900 whitespace-nowrap"
+              >
+                Spain →
+              </button>
+            )}
           </div>
         </div>
       )}

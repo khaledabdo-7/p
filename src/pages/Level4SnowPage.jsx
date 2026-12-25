@@ -7,7 +7,7 @@ import SnowPresenterModal from '../components/level4/SnowPresenterModal';
 import { level4SnowData } from '../data/level4SnowData';
 import '../styles/level4-snow.css';
 
-export default function Level4SnowPage({ onSwitchToLevel1 }) {
+export default function Level4SnowPage({ onSwitchToLevel1, onSwitchToSpain }) {
   const [highlightPhrases, setHighlightPhrases] = useState(true);
   const [isBlurred, setIsBlurred] = useState(false);
   const [isLiteMode, setIsLiteMode] = useState(() => {
@@ -37,6 +37,7 @@ export default function Level4SnowPage({ onSwitchToLevel1 }) {
           setIsLiteMode={setIsLiteMode}
           onOpenSlides={() => setActiveSlideSection(level4SnowData.slides[0])}
           onSwitchToLevel1={onSwitchToLevel1}
+          onSwitchToSpain={onSwitchToSpain}
         />
 
         <main className="pb-14">

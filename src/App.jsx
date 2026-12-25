@@ -6,12 +6,16 @@ import PresentationSection from './components/PresentationSection';
 import PresenterModal from './components/PresenterModal';
 import Footer from './components/Footer';
 import Level4SnowPage from './pages/Level4SnowPage';
+import SpainStoryPage from './pages/SpainStoryPage';
 import { presentationData } from './data/presentationData';
 
 function detectPageFromUrl() {
   if (typeof window === 'undefined') return 'level1';
   const hash = window.location.hash.toLowerCase();
   const path = window.location.pathname.toLowerCase();
+  if (hash.startsWith('#/spain') || path.endsWith('/spain')) {
+    return 'spain';
+  }
   if (hash.startsWith('#/level4') || path.endsWith('/level4')) {
     return 'level4';
   }
@@ -41,15 +45,19 @@ export default function App() {
     };
   }, []);
 
-  // Completely isolate Level 4's bright snow theme from Level 1's dark theme
+  // Completely isolate Level 4 & Spain Story themes from Level 1's dark theme
   useEffect(() => {
     const root = document.documentElement;
-    if (currentPage === 'level4') {
+    if (currentPage === 'spain') {
+      root.classList.add('spain-story-theme');
+      root.classList.remove('level4-snow-theme', 'projector-mode', 'lite-mode');
+      document.title = 'Spain & Alhambra Story • Khaled';
+    } else if (currentPage === 'level4') {
       root.classList.add('level4-snow-theme');
-      root.classList.remove('projector-mode', 'lite-mode');
+      root.classList.remove('spain-story-theme', 'projector-mode', 'lite-mode');
       document.title = 'Apple Holiday Showcase • Level 4';
     } else {
-      root.classList.remove('level4-snow-theme');
+      root.classList.remove('level4-snow-theme', 'spain-story-theme');
       root.classList.toggle('projector-mode', isProjectorMode);
       root.classList.toggle('lite-mode', isLiteMode);
       document.title = 'My English Presentation • Khaled';
@@ -57,10 +65,12 @@ export default function App() {
   }, [currentPage, isProjectorMode, isLiteMode]);
 
   const navigateToPage = (page) => {
-    if (page === 'level4') {
+    if (page === 'spain') {
+      window.history.pushState({}, '', '#/spain');
+    } else if (page === 'level4') {
       window.history.pushState({}, '', '#/level4');
     } else {
-      window.history.pushState({}, '', window.location.pathname === '/level4' ? '/' : '#/');
+      window.history.pushState({}, '', window.location.pathname === '/level4' || window.location.pathname === '/spain' ? '/' : '#/');
     }
     setCurrentPage(page);
     setActiveSlideSection(null);
@@ -92,8 +102,22 @@ export default function App() {
     return () => observer.disconnect();
   }, [currentPage]);
 
+  if (currentPage === 'spain') {
+    return (
+      <SpainStoryPage
+        onSwitchToLevel1={() => navigateToPage('level1')}
+        onSwitchToLevel4={() => navigateToPage('level4')}
+      />
+    );
+  }
+
   if (currentPage === 'level4') {
-    return <Level4SnowPage onSwitchToLevel1={() => navigateToPage('level1')} />;
+    return (
+      <Level4SnowPage
+        onSwitchToLevel1={() => navigateToPage('level1')}
+        onSwitchToSpain={() => navigateToPage('spain')}
+      />
+    );
   }
 
   const handleOpenCurrentSlides = () => {
@@ -114,6 +138,7 @@ export default function App() {
           setIsLiteMode={setIsLiteMode}
           onOpenCurrentSlides={handleOpenCurrentSlides}
           onOpenLevel4={() => navigateToPage('level4')}
+          onOpenSpain={() => navigateToPage('spain')}
         />
 
         <main>
