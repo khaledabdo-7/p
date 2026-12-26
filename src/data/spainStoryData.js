@@ -156,7 +156,7 @@ export const spainStoryScenes = [
         moodLabel: 'Best trip!',
         phrases: [
           'Best vacation!',
-          'Past Simple.',
+          'Five fun days!',
           'We walked all day.',
           'Amazing memories.',
         ],

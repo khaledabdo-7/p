@@ -110,18 +110,13 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
 
   return (
     <div
-      className="min-h-screen w-full flex flex-col items-center justify-center relative select-none overflow-hidden transition-colors duration-500"
+      className="relative w-screen h-dvh overflow-hidden select-none transition-colors duration-500"
       style={{
         backgroundColor: stageBg,
       }}
     >
-      {/* Centered 16:9 Stage so character feet & hotspots stay locked to exact floor coordinates */}
-      <div
-        className="relative w-full max-w-[1600px] aspect-[16/9] overflow-hidden shadow-2xl"
-        style={{
-          backgroundColor: stageBg,
-        }}
-      >
+      {/* Full-bleed edge-to-edge stage (zero side borders, responsive on all screens) */}
+      <div className="relative w-full h-full overflow-hidden">
         {/* Background 2D Illustrated Scene */}
         <AnimatePresence mode="wait">
           <motion.img
@@ -132,17 +127,17 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0.25 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="w-full h-full object-cover pointer-events-none select-none transition-[filter] duration-500"
+            className="w-full h-full object-cover object-bottom pointer-events-none select-none transition-[filter] duration-500"
             style={{ filter: scene.bgFilter || 'none' }}
             draggable={false}
           />
         </AnimatePresence>
 
-        {/* Top Sky Overlay: Centered Pill Navbar + Editorial Headline + Interactive Hint */}
-        <div className="absolute inset-x-0 top-0 z-30 flex flex-col items-center pt-[1.8%] sm:pt-[2%] px-3 pointer-events-none">
-          {/* Pill Navbar (mirrors reference layout) */}
+        {/* Top Sky Overlay: Centered Pill Navbar + Editorial Headline */}
+        <div className="absolute inset-x-0 top-0 z-30 flex flex-col items-center pt-3 sm:pt-5 md:pt-6 px-3 sm:px-6 pointer-events-none">
+          {/* Pill Navbar (scrollable on narrow mobile, centered sleek pill on desktop) */}
           <nav
-            className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-1.5 py-1 rounded-full border shadow-sm backdrop-blur-md transition-colors duration-300"
+            className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-1.5 py-1 rounded-full border shadow-sm backdrop-blur-md transition-colors duration-300 max-w-full overflow-x-auto"
             style={{
               backgroundColor: isIndigo ? 'rgba(24, 35, 58, 0.72)' : 'rgba(255, 255, 255, 0.86)',
               borderColor: isIndigo ? 'rgba(255, 255, 255, 0.18)' : 'rgba(15, 28, 46, 0.12)',
@@ -152,7 +147,7 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
             {/* Quick jump back to existing pages */}
             <button
               onClick={onSwitchToLevel1}
-              className={`hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
                 isIndigo
                   ? 'text-slate-200 hover:bg-white/15'
                   : 'text-slate-600 hover:bg-slate-900/10 hover:text-slate-950'
@@ -163,7 +158,7 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
             </button>
             <button
               onClick={onSwitchToLevel4}
-              className={`hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
                 isIndigo
                   ? 'text-slate-200 hover:bg-white/15'
                   : 'text-slate-600 hover:bg-slate-900/10 hover:text-slate-950'
@@ -174,7 +169,7 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
             </button>
 
             <span
-              className={`hidden sm:block w-px h-4 mx-0.5 ${
+              className={`shrink-0 w-px h-4 mx-0.5 ${
                 isIndigo ? 'bg-white/20' : 'bg-slate-900/15'
               }`}
             />
@@ -186,7 +181,7 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
                 <button
                   key={item.id}
                   onClick={() => goToScene(idx)}
-                  className={`flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
+                  className={`flex items-center shrink-0 gap-1 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     active
                       ? isIndigo
                         ? 'bg-[#fffdf8] text-[#142235] shadow-sm'
@@ -203,7 +198,7 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
             })}
 
             <span
-              className={`hidden sm:block w-px h-4 mx-0.5 ${
+              className={`hidden sm:block shrink-0 w-px h-4 mx-0.5 ${
                 isIndigo ? 'bg-white/20' : 'bg-slate-900/15'
               }`}
             />
@@ -211,7 +206,7 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
             {/* Fullscreen toggle */}
             <button
               onClick={toggleFullscreen}
-              className={`inline-flex items-center justify-center p-1.5 rounded-full transition-colors cursor-pointer ${
+              className={`hidden sm:inline-flex items-center justify-center shrink-0 p-1.5 rounded-full transition-colors cursor-pointer ${
                 isIndigo
                   ? 'text-slate-200 hover:bg-white/15'
                   : 'text-slate-700 hover:bg-slate-900/10'
@@ -230,10 +225,10 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.28 }}
-              className="text-center mt-[2.6%] sm:mt-[3.2%]"
+              className="text-center mt-4 sm:mt-6 md:mt-7 max-w-[92vw]"
             >
               <h1
-                className={`spain-editorial-font text-[clamp(1.3rem,4.1vw,3.55rem)] leading-[1.06] font-normal ${
+                className={`spain-editorial-font text-[clamp(1.5rem,4.2vw,3.8rem)] leading-[1.06] font-normal ${
                   isIndigo ? 'text-[#fffdf8]' : 'text-[#111f32]'
                 }`}
               >
@@ -244,13 +239,11 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
           </AnimatePresence>
         </div>
 
-        {/* Interactive 2D Character Layer (Anchored by % on exact ground plane) */}
+        {/* Interactive 2D Character Layer (responsive horizontal anchor + grounded above bottom dock) */}
         <div
-          className="absolute z-20 -translate-x-1/2 flex flex-col items-center"
+          className="absolute z-20 -translate-x-1/2 flex flex-col items-center h-[38dvh] sm:h-[44dvh] md:h-[48dvh] bottom-[15dvh] sm:bottom-[10dvh] md:bottom-[9dvh] left-1/2 md:left-[var(--char-left)]"
           style={{
-            left: scene.character.left,
-            bottom: '8.5%',
-            height: `${scene.character.heightPct}%`,
+            '--char-left': scene.character.left,
           }}
         >
           {/* Auto-sizing Typewriter Speech Bubble floating cleanly above head */}
@@ -295,16 +288,37 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
           </button>
         </div>
 
-        {/* Clean Bottom Dock: Prev · Unified Keyword Strip · Next */}
-        <div className="absolute inset-x-0 bottom-3 sm:bottom-4 px-3 sm:px-5 z-30 flex items-end justify-between gap-3 pointer-events-none">
+        {/* Clean Bottom Dock: Prev · Unified Keyword Strip · Next (responsive on mobile & desktop) */}
+        <div className="absolute inset-x-0 bottom-3 sm:bottom-4 px-3 sm:px-6 z-30 flex flex-col-reverse sm:flex-row items-center sm:items-end justify-between gap-2 sm:gap-3 pointer-events-none">
+          <div className="flex sm:hidden items-center justify-between w-full pointer-events-none">
+            <button
+              type="button"
+              onClick={() => goToScene((sceneIndex - 1 + spainStoryScenes.length) % spainStoryScenes.length)}
+              className="pointer-events-auto shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#142235]/85 hover:bg-[#142235] text-white text-xs font-semibold backdrop-blur-sm border border-white/15 shadow-md cursor-pointer"
+              title="Previous scene (←)"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span>Prev</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => goToScene((sceneIndex + 1) % spainStoryScenes.length)}
+              className="pointer-events-auto shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#142235]/85 hover:bg-[#142235] text-white text-xs font-semibold backdrop-blur-sm border border-white/15 shadow-md cursor-pointer"
+              title="Next scene (→ or Space)"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => goToScene((sceneIndex - 1 + spainStoryScenes.length) % spainStoryScenes.length)}
-            className="pointer-events-auto shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[#142235]/85 hover:bg-[#142235] text-white text-xs font-semibold backdrop-blur-sm border border-white/15 shadow-md transition-transform hover:scale-105 cursor-pointer"
+            className="hidden sm:inline-flex pointer-events-auto shrink-0 items-center gap-1 px-3.5 py-2 rounded-full bg-[#142235]/85 hover:bg-[#142235] text-white text-xs font-semibold backdrop-blur-sm border border-white/15 shadow-md transition-transform hover:scale-105 cursor-pointer"
             title="Previous scene (←)"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Prev</span>
+            <span>Prev</span>
           </button>
 
           <AnimatePresence mode="wait">
@@ -314,7 +328,7 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-auto flex items-center justify-center flex-nowrap gap-x-2.5 sm:gap-x-3.5 px-3 sm:px-4 py-1.5 rounded-full bg-[#fffdf8]/95 border-2 border-[#2b2420] shadow-[0_10px_24px_rgba(15,28,46,0.22)] backdrop-blur-sm max-w-[min(92%,920px)] overflow-x-auto"
+              className="pointer-events-auto flex items-center justify-start sm:justify-center flex-nowrap gap-x-2.5 sm:gap-x-3.5 px-3 sm:px-4 py-1.5 rounded-full bg-[#fffdf8]/95 border-2 border-[#2b2420] shadow-[0_10px_24px_rgba(15,28,46,0.22)] backdrop-blur-sm max-w-full sm:max-w-[min(86%,920px)] overflow-x-auto"
             >
               {scene.hotspots.map((spot, idx) => (
                 <div
@@ -345,10 +359,10 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
           <button
             type="button"
             onClick={() => goToScene((sceneIndex + 1) % spainStoryScenes.length)}
-            className="pointer-events-auto shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[#142235]/85 hover:bg-[#142235] text-white text-xs font-semibold backdrop-blur-sm border border-white/15 shadow-md transition-transform hover:scale-105 cursor-pointer"
+            className="hidden sm:inline-flex pointer-events-auto shrink-0 items-center gap-1 px-3.5 py-2 rounded-full bg-[#142235]/85 hover:bg-[#142235] text-white text-xs font-semibold backdrop-blur-sm border border-white/15 shadow-md transition-transform hover:scale-105 cursor-pointer"
             title="Next scene (→ or Space)"
           >
-            <span className="hidden sm:inline">Next</span>
+            <span>Next</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
