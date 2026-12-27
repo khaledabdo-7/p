@@ -14,6 +14,9 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
   const scene = spainStoryScenes[sceneIndex];
   const currentPose = scene.poses[poseIndex] || scene.poses[0];
   const currentPhrase = currentPose.phrases[phraseIndex % currentPose.phrases.length];
+  const teacherPhrase = scene.teacher
+    ? scene.teacher.phrases[phraseIndex % scene.teacher.phrases.length]
+    : '';
 
   // Sync sky tone class on html for seamless edge blending
   useEffect(() => {
@@ -31,6 +34,7 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
     spainStoryScenes.forEach((sc) => {
       urls.add(sc.bgImage);
       sc.poses.forEach((p) => urls.add(p.src));
+      if (sc.teacher) urls.add(sc.teacher.src);
     });
     const timer = window.setTimeout(() => {
       urls.forEach((url) => {
@@ -226,6 +230,43 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
           </AnimatePresence>
         </div>
 
+        {/* Desktop Teacher Character Layer (Scenes 2, 3, 4) */}
+        {scene.teacher && (
+          <div
+            className="absolute z-20 -translate-x-1/2 flex flex-col items-center h-[48dvh] bottom-[9dvh]"
+            style={{ left: scene.teacher.left }}
+          >
+            <div className="absolute bottom-full mb-3 z-30 flex justify-center">
+              <TypewriterBubble
+                text={teacherPhrase}
+                moodLabel={scene.teacher.moodLabel}
+                bubbleKey={`dtch-${scene.id}-${phraseIndex}`}
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCharacterClick}
+              className="relative h-full w-auto cursor-pointer focus:outline-none flex items-end justify-center active:scale-[0.985] transition-transform"
+              title="Click or press ↑ / ↓ / Enter / P to cycle dialogue"
+            >
+              <div
+                className="absolute bottom-[0.6%] left-1/2 -translate-x-1/2 h-[4.2%] rounded-full pointer-events-none"
+                style={{
+                  width: scene.teacher.shadowWidth,
+                  background: 'radial-gradient(ellipse at center, rgba(24, 18, 12, 0.36) 0%, rgba(24, 18, 12, 0) 72%)',
+                }}
+              />
+              <img
+                src={scene.teacher.src}
+                alt={scene.teacher.alt}
+                className="relative z-10 h-full w-auto max-w-none object-contain spain-char-idle"
+                draggable={false}
+              />
+            </button>
+          </div>
+        )}
+
         {/* Desktop Interactive 2D Character Layer */}
         <div
           className="absolute z-20 -translate-x-1/2 flex flex-col items-center h-[48dvh] bottom-[9dvh]"
@@ -420,6 +461,47 @@ export default function SpainStoryPage({ onSwitchToLevel1, onSwitchToLevel4 }) {
               draggable={false}
             />
           </AnimatePresence>
+
+          {/* Mobile Teacher Character Layer (locked inside 16:9 frame) */}
+          {scene.teacher && (
+            <div
+              className="absolute z-20 -translate-x-1/2 flex flex-col items-center"
+              style={{
+                left: scene.teacher.left,
+                bottom: '5.5%',
+                height: `${scene.teacher.heightPct}%`,
+              }}
+            >
+              <div className="absolute bottom-full mb-1 z-30 flex justify-center scale-[0.66] origin-bottom">
+                <TypewriterBubble
+                  text={teacherPhrase}
+                  moodLabel={scene.teacher.moodLabel}
+                  bubbleKey={`mtch-${scene.id}-${phraseIndex}`}
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCharacterClick}
+                className="relative h-full w-auto cursor-pointer focus:outline-none flex items-end justify-center active:scale-[0.98]"
+                aria-label="Tap to cycle dialogue"
+              >
+                <div
+                  className="absolute bottom-[0.6%] left-1/2 -translate-x-1/2 h-[4.5%] rounded-full pointer-events-none"
+                  style={{
+                    width: scene.teacher.shadowWidth,
+                    background: 'radial-gradient(ellipse at center, rgba(24, 18, 12, 0.38) 0%, rgba(24, 18, 12, 0) 72%)',
+                  }}
+                />
+                <img
+                  src={scene.teacher.src}
+                  alt={scene.teacher.alt}
+                  className="relative z-10 h-full w-auto max-w-none object-contain spain-char-idle"
+                  draggable={false}
+                />
+              </button>
+            </div>
+          )}
 
           {/* Character strictly anchored inside 16:9 frame — NEVER stands on a chair/table! */}
           <div

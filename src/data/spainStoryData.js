@@ -67,10 +67,25 @@ export const spainStoryScenes = [
     bgAlt: 'Illustrated morning café street with Spain map and suitcase',
     bgFilter: 'none',
     character: {
-      left: '70%',
+      left: '74%',
       bottom: '5.5%',
       heightPct: 44,
       shadowWidth: '72%',
+    },
+    teacher: {
+      src: './images/spain/teacher-thinking.webp',
+      alt: 'Teacher suggesting Spain trip',
+      left: '52%',
+      bottom: '5.5%',
+      heightPct: 44,
+      shadowWidth: '70%',
+      moodLabel: 'Teacher',
+      phrases: [
+        'Try Spain!',
+        'Love the history?',
+        'Great plan!',
+        'Enjoy the trip!',
+      ],
     },
     poses: [
       {
@@ -138,6 +153,21 @@ export const spainStoryScenes = [
       heightPct: 47,
       shadowWidth: '72%',
     },
+    teacher: {
+      src: './images/spain/teacher-welcoming.webp',
+      alt: 'Teacher admiring Alhambra Palace',
+      left: '26%',
+      bottom: '5.2%',
+      heightPct: 47,
+      shadowWidth: '70%',
+      moodLabel: 'Teacher',
+      phrases: [
+        'Alhambra is stunning!',
+        'So much history!',
+        'Did you enjoy it?',
+        'Wonderful story!',
+      ],
+    },
     poses: [
       {
         src: './images/spain/pose-2b-excited.webp',
@@ -199,10 +229,25 @@ export const spainStoryScenes = [
     bgAlt: 'Illustrated Spanish boutique interior with Space Black MacBook Pro',
     bgFilter: 'none',
     character: {
-      left: '70%',
+      left: '75%',
       bottom: '5.5%',
       heightPct: 49,
       shadowWidth: '72%',
+    },
+    teacher: {
+      src: './images/spain/teacher-thumbsup.webp',
+      alt: 'Teacher giving a thumbs up for the MacBook Pro',
+      left: '56%',
+      bottom: '5.5%',
+      heightPct: 49,
+      shadowWidth: '70%',
+      moodLabel: 'Teacher',
+      phrases: [
+        'Smart choice!',
+        'Great pick!',
+        'Super sleek!',
+        'Well done, Khaled!',
+      ],
     },
     poses: [
       {
